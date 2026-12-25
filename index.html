@@ -199,14 +199,6 @@ footer span{color:var(--gold);}
 </div>
 
 <div class="cards-wrap">
-  <p class="section-label">Finance</p>
-  <div class="cards-grid single">
-    <a class="hub-card wide ca" id="card-budget" href="#" target="_blank">
-      <span class="nl"></span><span class="card-icon">💰</span>
-      <div class="card-text"><div class="card-name">Smart Budget</div><div class="card-desc">Income · Expenses · Goals · Recurring</div></div>
-      <span class="card-arrow">↗</span>
-    </a>
-  </div>
   <p class="section-label">Entertainment</p>
   <div class="cards-grid single">
     <a class="hub-card wide cb" id="card-vault" href="#" target="_blank">
@@ -244,7 +236,6 @@ footer span{color:var(--gold);}
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal">
     <p class="modal-title">Update Your Links</p>
-    <div class="url-row"><label class="url-label"><span>💰</span> Smart Budget</label><input class="url-input" id="url-budget" placeholder="https://yourusername.github.io/budget"/></div>
     <div class="url-row"><label class="url-label"><span>🎬</span> Vault</label><input class="url-input" id="url-vault" placeholder="https://yourusername.github.io/tracker"/></div>
     <div class="url-row"><label class="url-label"><span>🍽️</span> Food & Places</label><input class="url-input" id="url-food" placeholder="https://yourusername.github.io/food"/></div>
     <div class="url-row"><label class="url-label"><span>🌍</span> Travel Vault</label><input class="url-input" id="url-travel" placeholder="https://yourusername.github.io/travel"/></div>
@@ -267,8 +258,8 @@ function updateClock(){
   document.getElementById('date-display').textContent=D[now.getDay()]+' · '+now.getDate()+' '+M[now.getMonth()]+' '+now.getFullYear();
 }
 updateClock(); setInterval(updateClock,1000);
-var LK={budget:'url-budget',vault:'url-vault',food:'url-food',travel:'url-travel',health:'url-health'};
-var CI={budget:'card-budget',vault:'card-vault',food:'card-food',travel:'card-travel',health:'card-health'};
+var LK={vault:'url-vault',food:'url-food',travel:'url-travel',health:'url-health'};
+var CI={vault:'card-vault',food:'card-food',travel:'card-travel',health:'card-health'};
 function loadLinks(){try{var sv=localStorage.getItem('ahmads-hub-links');if(sv){var lk=JSON.parse(sv);for(var k in lk){if(lk[k]){var cd=document.getElementById(CI[k]);if(cd)cd.href=lk[k];}}}}catch(e){}}
 function openModal(){try{var sv=localStorage.getItem('ahmads-hub-links');if(sv){var lk=JSON.parse(sv);for(var k in LK){var inp=document.getElementById(LK[k]);if(inp&&lk[k])inp.value=lk[k];}}}catch(e){}document.getElementById('modal-overlay').classList.add('open');}
 function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
