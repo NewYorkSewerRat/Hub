@@ -10,9 +10,13 @@
 <title>Ahmad's Hub</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet"/>
+<script>/* iPhone home screen app: iOS blurs a band just under the status bar, so everything starts a little lower */
+try{if((parent!==window?parent:window).navigator.standalone)document.documentElement.style.setProperty('--lift','26px');}catch(e){}</script>
 <style>
+:root{--lift:0px;--st:calc(env(safe-area-inset-top) + var(--lift))}
+
 /* Cold Front: #0C1220 #18456F #2484BF #3190C8 #7BC8E7. Four worlds in crystal, modelled in Blender */
-:root{color-scheme:dark;--deep:#0C1220;--ice:#7BC8E7;--soft:#bcd3e4;--bar:0px;--type:'Mona Sans',system-ui,sans-serif;--o:min(33vw,calc((100svh - var(--bar) - env(safe-area-inset-top) - 372px)/2),240px)}
+:root{color-scheme:dark;--deep:#0C1220;--ice:#7BC8E7;--soft:#bcd3e4;--bar:0px;--type:'Mona Sans',system-ui,sans-serif;--o:min(33vw,calc((100svh - var(--bar) - var(--st) - 372px)/2),240px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;background:var(--deep);-webkit-text-size-adjust:100%}
 body{position:relative;color:#fff;font:500 16px/1.45 var(--type);min-height:100dvh;overflow-x:clip}
@@ -25,7 +29,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #sky::before{background:url(img/sky-gas.webp) 50% 20%/max(130vw,900px);opacity:.34}
 #sky::after{background:url(img/sky-stars.webp) 50% 20%/max(130vw,900px);opacity:.75}
 #glass{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .7s}#glass.on{opacity:1}
-.page{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(var(--bar) + env(safe-area-inset-bottom) + 14px);transition:opacity .22s}
+.page{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(var(--st) + 18px) 20px calc(var(--bar) + env(safe-area-inset-bottom) + 14px);transition:opacity .22s}
 .page.go{opacity:0}
 .top{position:relative;text-align:center}.top .round{position:absolute;right:0;top:0}
 h1{font-size:clamp(30px,9.2vw,50px);font-weight:800;font-stretch:112%;line-height:1;letter-spacing:-.045em}
@@ -39,7 +43,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .still .orb{background:50% 50%/100% no-repeat;transform:scale(2.15)}.still .world b,.still .world em{position:relative}
 .world b{display:block;font-size:23px;line-height:1.1;font-weight:800;font-stretch:108%;letter-spacing:-.035em;margin-top:24px}
 .world em{margin-left:-14px!important;margin-right:-14px!important;display:block;font-style:normal;font-size:14.5px;line-height:1.3;font-weight:600;color:var(--soft);margin-top:4px;padding:0 4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
-@media(max-height:700px){.world b{font-size:20px;margin-top:14px}.world em{-webkit-line-clamp:1;font-size:14px;margin-top:2px}.worlds{justify-content:space-around;gap:14px;padding:12px 0 34px}.world:nth-child(even){top:32px}:root{--o:min(calc((100vw - 50px)/2),calc((100svh - var(--bar) - env(safe-area-inset-top) - 318px)/2))}}
+@media(max-height:700px){.world b{font-size:20px;margin-top:14px}.world em{-webkit-line-clamp:1;font-size:14px;margin-top:2px}.worlds{justify-content:space-around;gap:14px;padding:12px 0 34px}.world:nth-child(even){top:32px}:root{--o:min(calc((100vw - 50px)/2),calc((100svh - var(--bar) - var(--st) - 318px)/2))}}
 @media(min-width:900px){.top .round{margin-top:0}:root{--o:min(15.5vw,34svh,260px)}.page{max-width:1240px;padding-left:44px;padding-right:44px;padding-top:36px}.worlds{grid-template-columns:repeat(4,var(--o))}.world:nth-child(even){top:44px}.world b{font-size:30px}.world em{font-size:16.5px}h1 br{display:none}}
 dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:92dvh;border:0;border-radius:26px 26px 0 0;color:#fff;background:#141d30;padding:20px 20px max(22px,env(safe-area-inset-bottom))}
 @media(min-width:620px){dialog{margin:auto;width:480px;border-radius:26px}}
